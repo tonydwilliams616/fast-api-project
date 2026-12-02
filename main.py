@@ -23,4 +23,4 @@ def health() -> dict[str, str]:
 
 @app.post("/predict")
 def predict(features: IrisFeatures) -> Prediction:
-    return Prediction(model_version="dummy", prediction="Iris pallida")
+    return Prediction(model_version="dummy", prediction="versicolor")
