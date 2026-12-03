@@ -1,6 +1,8 @@
 from sklearn.datasets import load_iris
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from joblib import dump
+from pathlib import Path
 
 
 iris = load_iris()
@@ -20,3 +22,8 @@ clf.fit(X_train, y_train)
 
 accuracy = clf.score(X_test, y_test)
 print(f"test accuracy: {accuracy:.2%}")
+
+model_path = Path('iris-classifier.joblib')
+bundle = {"model": clf, "target_names": iris.target_names.tolist()}
+dump(bundle, model_path)
+print(f"saved model to {model_path}")
