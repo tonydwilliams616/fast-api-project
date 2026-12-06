@@ -1,7 +1,12 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
+from joblib import load
 
 app = FastAPI()
+
+bundle = load("iris-classifier.joblib")
+species_names = bundle["target_names"]
+model = bundle["model"]
 
 
 class IrisFeatures(BaseModel):
@@ -23,4 +28,13 @@ def health() -> dict[str, str]:
 
 @app.post("/predict")
 def predict(features: IrisFeatures) -> Prediction:
-    return Prediction(model_version="dummy", prediction="versicolor")
+    row = [[
+        features.sepal_length,
+        features.sepal_width,
+        features.petal_length,
+        features.petal_width
+    ]]
+    class_index = model.predict(row)[0]
+    species = species_names[class_index]
+
+    return Prediction(model_version="local", prediction=species)
