@@ -7,3 +7,7 @@ __pycache__/
 *.joblib
 .ruff_cache/
 notes.txt
+aws-login.sh
+.terraform/
+*.tfstate
+*.tfstate.*
