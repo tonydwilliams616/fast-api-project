@@ -8,6 +8,19 @@ import os
 
 model_bucket = os.environ["MODEL_BUCKET"]
 
+
+def next_version(s3, bucket: str) -> str:
+    resp = s3.list_objects_v2(
+        Bucket=bucket, Prefix="models/", Delimiter="/")
+    prefixes = resp.get("CommonPrefixes", [])
+    names = [p["Prefix"].removeprefix(
+        "models/v").removesuffix("/") for p in prefixes]
+    version_numbers = [int(n) for n in names if n.isdigit()]
+    next_number = max(version_numbers, default=0) + 1
+    version_string = f"v{next_number}"
+    return version_string
+
+
 iris = load_iris()
 
 print(f"feature names: {iris.feature_names}")
@@ -32,7 +45,7 @@ dump(bundle, model_path)
 print(f"saved model to {model_path}")
 
 s3 = boto3.client('s3')
-version = "v1"
+version = next_version(s3, bucket=model_bucket)
 s3_key = f"models/{version}/{model_path.name}"
 s3.upload_file(Filename=str(model_path),
                Bucket=model_bucket, Key=s3_key)
