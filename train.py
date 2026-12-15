@@ -35,7 +35,7 @@ def git_commit() -> str:
 def git_dirty() -> bool:
     result = subprocess.run(
         ["git", "status", "--porcelain"], check=True, capture_output=True, text=True)
-    return result.stdout.strip()
+    return bool(result.stdout.strip())
 
 
 iris = load_iris()
