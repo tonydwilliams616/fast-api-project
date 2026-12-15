@@ -32,6 +32,12 @@ def git_commit() -> str:
     return result.stdout.strip()
 
 
+def git_dirty() -> bool:
+    result = subprocess.run(
+        ["git", "status", "--porcelain"], check=True, capture_output=True, text=True)
+    return result.stdout.strip()
+
+
 iris = load_iris()
 
 print(f"feature names: {iris.feature_names}")
@@ -65,6 +71,7 @@ metadata_key = f"models/{version}/{metadata_path.name}"
 metadata = {
     "version": version,
     "git_commit": git_commit(),
+    "git_dirty": git_dirty(),
     "trained_at": datetime.now(timezone.utc).isoformat(),
     "accuracy": round(accuracy, 4),
     "sklearn_version": sklearn.__version__
