@@ -11,3 +11,4 @@ aws-login.sh
 .terraform/
 *.tfstate
 *.tfstate.*
+metadata.json
